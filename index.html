@@ -1,0 +1,242 @@
+<title>Мика — портфолио</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: одна колонка-лента кейсов; у каждого кейса обложка + «задача / сделал / итог», как техкарта заказа */
+:root{
+  --bg:#eef0ec; --surface:#fbfcfa; --ink:#17201c; --muted:#5b6660; --line:#d3d9d4;
+  --accent:#1f6f54; --accent-soft:#dcebe3; --chip:#e4e9e5;
+  --f-display:"Unbounded","Onest",system-ui,sans-serif;
+  --f-body:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#101513; --surface:#171e1b; --ink:#e7ece9; --muted:#9aa7a0; --line:#2a3430;
+  --accent:#5fc79c; --accent-soft:#1d3429; --chip:#222b27; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#101513; --surface:#171e1b; --ink:#e7ece9; --muted:#9aa7a0; --line:#2a3430;
+  --accent:#5fc79c; --accent-soft:#1d3429; --chip:#222b27; color-scheme:dark}
+
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+header{padding-block:56px 32px;display:grid;gap:20px}
+.eyebrow{font-family:var(--f-mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,5vw,46px);line-height:1.1;margin:0;text-wrap:balance;max-width:20ch}
+.lead{font-size:18px;color:var(--muted);max-width:62ch;margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:8px 24px;margin:4px 0 0;padding:0;list-style:none;font-family:var(--f-mono);font-size:14px}
+.facts b{font-weight:500;color:var(--accent)}
+
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+nav a{flex:none;font-size:14px;text-decoration:none;color:var(--ink);padding:6px 12px;border-radius:999px;background:var(--chip)}
+nav a:hover{background:var(--accent-soft)}
+
+main{display:grid;gap:28px;padding-block:32px 48px}
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;scroll-margin-top:72px}
+.case img{width:100%;height:auto;border-radius:8px;display:block;border:1px solid var(--line)}
+.body{min-width:0;display:grid;gap:14px;align-content:start}
+.tag{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+h2{font-family:var(--f-display);font-weight:500;font-size:21px;line-height:1.25;margin:0;text-wrap:balance}
+h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:0 0 4px}
+p{margin:0}
+ul.did{margin:0;padding-left:18px;display:grid;gap:4px}
+.nums{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.nums li{font-family:var(--f-mono);font-size:13px;background:var(--accent-soft);color:var(--ink);padding:4px 10px;border-radius:6px;font-variant-numeric:tabular-nums}
+.stack{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.note{font-size:14px;color:var(--muted)}
+
+.services{border-top:1px solid var(--line);padding-block:40px;display:grid;gap:20px}
+.services h2{font-size:24px}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.svc div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:6px;align-content:start}
+.svc b{font-weight:600}
+.svc span{font-size:14px;color:var(--muted)}
+footer{padding-block:24px 48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+
+@media (max-width:760px){
+  header{padding-block:36px 24px}
+  .case{grid-template-columns:minmax(0,1fr);padding:16px;gap:18px}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+
+<header class="wrap">
+  <div class="eyebrow">Портфолио · автоматизация и разработка</div>
+  <h1>Делаю системы, которые снимают с бизнеса ручную работу</h1>
+  <p class="lead">CRM и внутренние системы учёта, Telegram-боты, сайты с приёмом заказов, инструменты для продавцов на Wildberries, Озоне и Яндекс Маркете. Беру задачу целиком: разбираюсь в процессе, делаю, запускаю и сопровождаю.</p>
+  <ul class="facts">
+    <li><b>10</b> человек каждый день работают в моей CRM</li>
+    <li><b>16</b> инструментов на одной панели</li>
+    <li><b>6</b> кабинетов маркетплейсов в одной сводке</li>
+  </ul>
+</header>
+
+<nav aria-label="Кейсы"><div class="wrap">
+  <a href="#crm">CRM</a><a href="#cafe">Сайт кафе</a><a href="#shtab">Панель инструментов</a><a href="#markirovka">Маркировка</a><a href="#panel">Панель продавца</a><a href="#dtf">DTF-печать</a><a href="#wbbot">Бот рекламы WB</a><a href="#video">Ролики</a><a href="#services">Что делаю</a>
+</div></nav>
+
+<main class="wrap">
+
+<article class="case" id="crm">
+  <img src="img/crm.jpg" alt="Схема CRM: Telegram-чаты, облачная CRM, банк и цех сведены в одну систему" loading="lazy" width="1200" height="972">
+  <div class="body">
+    <div class="tag">CRM · производство</div>
+    <h2>CRM для производства одежды и мерча: заказы, деньги и цех в одном окне</h2>
+    <div><h3>Задача</h3><p>Заказы, переписка с клиентами, траты и работа цеха лежали в облачной CRM, Telegram-чатах, банке и таблицах. Руководитель не видел, на каком этапе заказ и сколько он заработал.</p></div>
+    <div><h3>Что сделал</h3><ul class="did">
+      <li>канбан заказов и карточка проекта: задачи, файлы, сроки, журнал, долг клиента; календарь и «Мой день»;</li>
+      <li>бриф с конфигуратором изделия, который клиент заполняет по ссылке; чаты с клиентами из Telegram прямо в CRM;</li>
+      <li>деньги по каждому заказу: приходы, расходы, сверка, поиск повторов; трату вносят через бот;</li>
+      <li>раздел цеха: заказы швеям, расценки, выплаты, нормы времени;</li>
+      <li>роли и доступы, отчёты для руководителя, ИИ-помощник;</li>
+      <li>перенос истории из облачной CRM, бэкап каждый день, выпуск версий с автотестами и откатом.</li>
+    </ul></div>
+    <div><h3>Итог</h3><ul class="nums"><li>10 пользователей каждый день</li><li>327 проектов в базе</li><li>87 трат через бот</li><li>85 точек API · 40 таблиц</li></ul></div>
+    <p class="note">Разработал и сопровождаю в компании, где работаю. Работает в браузере, на телефоне и внутри Telegram.</p>
+    <p class="stack">Python (FastAPI) · SQLite · JavaScript · Telegram-боты и мини-приложение · свой сервер</p>
+  </div>
+</article>
+
+<article class="case" id="cafe">
+  <img src="img/cafe.jpg" alt="Сайт-меню кафе: меню, корзина и карточка заказа в чате кухни" loading="lazy" width="1200" height="800">
+  <div class="body">
+    <div class="tag">Сайт · заказы</div>
+    <h2>Сайт доставки для пекарни-кафе во Вьетнаме</h2>
+    <div><h3>Задача</h3><p>Принимать заказы на доставку без агрегаторов и их комиссий, чтобы гость сам оплачивал, а кухня сразу видела заказ.</p></div>
+    <div><h3>Что сделал</h3><ul class="did">
+      <li>сайт на четырёх языках: меню из 64 позиций, корзина, оплата по QR-коду;</li>
+      <li>оплаченный заказ сам приходит в чат кухни и одной кнопкой уходит курьеру, гость видит статус;</li>
+      <li>админка: заказы и «закончилось сегодня», инструкция для персонала.</li>
+    </ul></div>
+    <div><h3>Итог</h3><ul class="nums"><li>сайт работает</li><li>92 из 92 автотестов</li><li>хостинг 0 $ в месяц</li><li>около 10 дней</li></ul></div>
+    <p class="note">Посмотреть вживую: <a href="https://lavash-bakery.shop" target="_blank" rel="noopener">lavash-bakery.shop</a></p>
+    <p class="stack">HTML/CSS/JS · Telegram Bot API · оплата по QR</p>
+  </div>
+</article>
+
+<article class="case" id="shtab">
+  <img src="img/shtab.jpg" alt="Панель управления: карточки инструментов со статусами" loading="lazy" width="1200" height="972">
+  <div class="body">
+    <div class="tag">Автоматизация · управление</div>
+    <h2>Единая панель управления 16 инструментами бизнеса</h2>
+    <div><h3>Задача</h3><p>У продавца одежды накопился десяток ботов, расширений и панелей на разных компьютерах и сервере. Никто не видел, что работает, что упало и как это запустить.</p></div>
+    <div><h3>Что сделал</h3><ul class="did">
+      <li>реестр инструментов: описание, версия, запуск и остановка, проверка «работает?»;</li>
+      <li>веб-панель с 5 вкладками и доступом для команды из других стран: без кода только просмотр;</li>
+      <li>защита от ошибок: нельзя запустить бота дважды, чужой сервер только читается, все действия в журнале;</li>
+      <li>автозапуск и сторож, который сам выключает зависшие процессы;</li>
+      <li>ревью всех инструментов: 19 проблем с оценкой «что теряет бизнес».</li>
+    </ul></div>
+    <div><h3>Итог</h3><ul class="nums"><li>16 инструментов на одном экране</li><li>первая версия за 1 день</li></ul></div>
+    <p class="stack">Python · HTML/CSS/JS · git · Tailscale · launchd</p>
+  </div>
+</article>
+
+<article class="case" id="markirovka">
+  <img src="img/markirovka.jpg" alt="Схема: маркетплейс, Нацкаталог и обратно, окно расширения" loading="lazy" width="1200" height="972">
+  <div class="body">
+    <div class="tag">Маркетплейсы · маркировка</div>
+    <h2>Маркировка одежды: сводка 6 кабинетов и автосоздание GTIN</h2>
+    <div><h3>Задача</h3><p>Одежду продают только с маркировкой «Честный знак», а для кодов каждому товару нужен GTIN в Нацкаталоге. 2 ИП, 6 кабинетов, сотни артикулов. Вручную это часы работы и риск пропустить товар.</p></div>
+    <div><h3>Что сделал</h3><ul class="did">
+      <li>веб-сводка по 6 кабинетам Wildberries, Озона и Яндекс Маркета со статусом каждого GTIN;</li>
+      <li>фильтры «нет GTIN» и «коды заказать нельзя», счётчики по кабинетам;</li>
+      <li>расширение для браузера: само заводит карточку в Нацкаталоге и записывает GTIN обратно в Маркет;</li>
+      <li>раздельные очереди для двух ИП, повторы при сбоях, защита от дублей.</li>
+    </ul></div>
+    <div><h3>Итог</h3><ul class="nums"><li>6 кабинетов · 3 площадки</li><li>Mac и Windows</li><li>версия 1.5.21</li></ul></div>
+    <p class="stack">Python · SQLite · расширение Chrome · API WB, Озона, Маркета и Нацкаталога</p>
+  </div>
+</article>
+
+<article class="case" id="panel">
+  <img src="img/panel.jpg" alt="Распределение карточек по группам S A B C D F N на демо-данных" loading="lazy" width="1200" height="800">
+  <div class="body">
+    <div class="tag">Маркетплейсы · аналитика</div>
+    <h2>Панель продавца Озона и Яндекс Маркета: что продаётся, а что убрать</h2>
+    <div><h3>Задача</h3><p>Сотни карточек, и непонятно, какие из них работают, а какие висят мёртвым грузом и мешают.</p></div>
+    <div><h3>Что сделал</h3><ul class="did">
+      <li>сервис сам читает данные кабинетов и ставит каждой карточке оценку от S до F с причиной;</li>
+      <li>общий для команды список товаров на удаление;</li>
+      <li>на площадках сервис ничего не меняет, только читает.</li>
+    </ul></div>
+    <div><h3>Итог</h3><ul class="nums"><li>2 площадки</li><li>4 экрана</li><li>установка в 5 шагов</li></ul></div>
+    <p class="stack">Python · API Озона и Яндекс Маркета</p>
+  </div>
+</article>
+
+<article class="case" id="dtf">
+  <img src="img/dtf.jpg" alt="Принт с разметкой брака и тот же принт после халфтона" loading="lazy" width="1200" height="972">
+  <div class="body">
+    <div class="tag">Производство · печать</div>
+    <h2>DTF-печать: прогноз брака до печати и раскладка на рулон</h2>
+    <div><h3>Задача</h3><p>Брак при DTF-печати виден только после печати, и пропадают плёнка, чернила и футболка. Готовые программы платные, на английском и брак не предсказывают.</p></div>
+    <div><h3>Что сделал</h3><ul class="did">
+      <li>халфтон с пресетами под белую, цветную и чёрную футболку, растр 4–60 lpi, 5 форм точки;</li>
+      <li>прогноз «норм / риск / брак» с цветной разметкой проблемных мест;</li>
+      <li>себестоимость отпечатка и примерка принта на фото футболки;</li>
+      <li>раскладка файлов на рулон 580 мм с ценой за метр и за штуку;</li>
+      <li>журнал печати, по которому проверка сама предлагает новые пороги.</li>
+    </ul></div>
+    <div><h3>Итог</h3><ul class="nums"><li>замена платной программе</li><li>сделано за 2 дня</li></ul></div>
+    <p class="stack">Python · обработка изображений · HTML/CSS/JS</p>
+  </div>
+</article>
+
+<article class="case" id="wbbot">
+  <img src="img/wbbot.jpg" alt="Экран Telegram: бот отвечает, какие рекламные кампании пополнить" loading="lazy" width="1200" height="972">
+  <div class="body">
+    <div class="tag">Telegram-бот · реклама</div>
+    <h2>Telegram-бот: аналитик рекламы Wildberries с управлением кампаниями</h2>
+    <div><h3>Задача</h3><p>Чтобы ответить «как идут кампании» и «что пополнить», сотрудники открывали кабинет и считали вручную, а правила ведения рекламы знал только владелец.</p></div>
+    <div><h3>Что сделал</h3><ul class="did">
+      <li>бот на нейросети отвечает по правилам компании и помнит разговор;</li>
+      <li>сам смотрит кабинет WB: заказы, кампании, бюджеты, ДРР, остатки;</li>
+      <li>пополнение, запуск, пауза и ставки только после кнопки «Выполнить» у ответственного, с журналом и откатом;</li>
+      <li>отчёты по расписанию, доступ только своим.</li>
+    </ul></div>
+    <div><h3>Итог</h3><ul class="nums"><li>рабочая версия за 1 день</li><li>подключён к реальному кабинету</li></ul></div>
+    <p class="stack">Python · SQLite · Telegram Bot API · API Wildberries · нейросеть</p>
+  </div>
+</article>
+
+<article class="case" id="video">
+  <img src="img/video.jpg" alt="Три кадра вертикального ролика в рамках телефонов и конвейер из шести шагов" loading="lazy" width="1200" height="972">
+  <div class="body">
+    <div class="tag">Контент · видео</div>
+    <h2>Вертикальные ролики о маркетинге под ключ: сценарий, кадры, озвучка, монтаж</h2>
+    <div><h3>Задача</h3><p>Выпускать по 2 коротких ролика в неделю для Shorts и TikTok почти без ручного монтажа.</p></div>
+    <div><h3>Что сделал</h3><ul class="did">
+      <li>10 сценариев по ~50 секунд, каждый факт с источником;</li>
+      <li>единый стиль канала: 3 постоянных героя, цвета, шрифты, субтитры;</li>
+      <li>кадры нейросетью в одном стиле и озвучка одним голосом;</li>
+      <li>монтаж по описанию таймлайна: ролик собирается примерно за минуту.</li>
+    </ul></div>
+    <div><h3>Итог</h3><ul class="nums"><li>3 ролика 1080×1920</li><li>10 сценариев за 1 день</li></ul></div>
+    <p class="note">Собственный проект.</p>
+    <p class="stack">Python · ffmpeg · нейросети для кадров и голоса · CapCut</p>
+  </div>
+</article>
+
+</main>
+
+<section class="services wrap" id="services">
+  <h2>Что могу сделать для вас</h2>
+  <div class="svc">
+    <div><b>CRM и внутренний учёт</b><span>Заказы, клиенты, деньги и производство в одной системе под ваш процесс.</span></div>
+    <div><b>Telegram-боты</b><span>Заявки, напоминания, отчёты, приём трат, ответы сотрудникам по вашим правилам.</span></div>
+    <div><b>Сайт с приёмом заказов</b><span>Меню или каталог, корзина, оплата, заказ сразу в рабочий чат.</span></div>
+    <div><b>Автоматизация маркетплейсов</b><span>Сводки по кабинетам WB, Озона и Маркета, маркировка, аналитика карточек.</span></div>
+    <div><b>Связка сервисов</b><span>Таблицы, CRM, Telegram и API площадок обмениваются данными сами.</span></div>
+    <div><b>Короткие ролики</b><span>Сценарий, кадры, озвучка и монтаж вертикальных видео.</span></div>
+  </div>
+</section>
+
+<footer class="wrap">
+  Названия компаний и данные клиентов скрыты, обложки собраны на демо-данных. Написать мне можно в чате площадки, где вы нашли эту страницу.
+</footer>
